@@ -3,7 +3,7 @@ module github.com/umputun/secrets/v2
 go 1.26.0
 
 require (
-	github.com/didip/tollbooth/v8 v8.0.1
+	github.com/didip/tollbooth/v8 v8.2.5
 	github.com/go-pkgz/lgr v0.14.0
 	github.com/go-pkgz/notify v1.5.0
 	github.com/go-pkgz/rest v1.24.0
@@ -34,6 +34,7 @@ require (
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
 	golang.org/x/net v0.62.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/time v0.14.0 // indirect
 	modernc.org/libc v1.75.3 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.12.0 // indirect
