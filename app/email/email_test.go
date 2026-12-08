@@ -1,10 +1,15 @@
 package email
 
 import (
+	"bufio"
 	"context"
 	"errors"
+	"fmt"
+	"net"
 	"os"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -205,6 +210,76 @@ func TestSender_buildMailtoDestination(t *testing.T) {
 		assert.NotContains(t, result, "subject=")
 		assert.Contains(t, result, "from=")
 	})
+}
+
+func TestSender_Send_RecipientReachesSMTPAsTyped(t *testing.T) {
+	// notify percent-decodes mailto recipients, so a literal %XX in a typed address changed the mailbox
+	tbl := []struct {
+		name, to string
+	}{
+		{name: "plus", to: "a+tag@example.com"},
+		{name: "literal percent-encoded plus", to: "a%2Btag@example.com"},
+		{name: "literal percent-encoded space", to: "a%20b@example.com"},
+	}
+	for _, tt := range tbl {
+		t.Run(tt.name, func(t *testing.T) {
+			port, rcpts := startFakeSMTP(t)
+			sndr, err := NewSender(Config{Enabled: true, Host: "127.0.0.1", Port: port, From: "noreply@example.com",
+				Timeout: 5 * time.Second})
+			require.NoError(t, err)
+			require.NoError(t, sndr.Send(context.Background(), Request{To: tt.to, Subject: "s", Link: "https://example.com/m/1"}))
+			select {
+			case got := <-rcpts:
+				assert.Equal(t, "RCPT TO:<"+tt.to+">", got)
+			case <-time.After(5 * time.Second):
+				t.Fatal("no RCPT received")
+			}
+		})
+	}
+}
+
+func startFakeSMTP(t *testing.T) (port int, rcpts <-chan string) {
+	t.Helper()
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = ln.Close() })
+	ch := make(chan string, 4)
+	go func() {
+		conn, err := ln.Accept()
+		if err != nil {
+			return
+		}
+		defer conn.Close()
+		r := bufio.NewReader(conn)
+		reply := func(s string) { _, _ = fmt.Fprintf(conn, "%s\r\n", s) }
+		reply("220 fake")
+		for {
+			line, err := r.ReadString('\n')
+			if err != nil {
+				return
+			}
+			line = strings.TrimRight(line, "\r\n")
+			switch cmd := strings.ToUpper(line); {
+			case strings.HasPrefix(cmd, "RCPT"):
+				ch <- line
+				reply("250 ok")
+			case strings.HasPrefix(cmd, "DATA"):
+				reply("354 go")
+				for {
+					if l, err := r.ReadString('\n'); err != nil || l == ".\r\n" {
+						break
+					}
+				}
+				reply("250 queued")
+			case strings.HasPrefix(cmd, "QUIT"):
+				reply("221 bye")
+				return
+			default:
+				reply("250 ok")
+			}
+		}
+	}()
+	return ln.Addr().(*net.TCPAddr).Port, ch
 }
 
 func TestSender_GetDefaultFromName(t *testing.T) {
