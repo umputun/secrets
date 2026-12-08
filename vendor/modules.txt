@@ -14,7 +14,7 @@ github.com/didip/tollbooth/v8/limiter
 # github.com/dustin/go-humanize v1.0.1
 ## explicit; go 1.16
 github.com/dustin/go-humanize
-# github.com/go-pkgz/email v0.8.0
+# github.com/go-pkgz/email v0.9.0
 ## explicit; go 1.19
 github.com/go-pkgz/email
 # github.com/go-pkgz/expirable-cache/v3 v3.1.1
@@ -23,7 +23,7 @@ github.com/go-pkgz/expirable-cache/v3
 # github.com/go-pkgz/lgr v0.14.0
 ## explicit; go 1.21
 github.com/go-pkgz/lgr
-# github.com/go-pkgz/notify v1.5.0
+# github.com/go-pkgz/notify v1.6.1
 ## explicit; go 1.25.0
 github.com/go-pkgz/notify
 # github.com/go-pkgz/repeater/v2 v2.2.0
