@@ -204,9 +204,10 @@ func (s *Sender) GetDefaultFromName() string {
 	return s.defaultFromName
 }
 
-// buildMailtoDestination builds the mailto URL for go-pkgz/notify
+// buildMailtoDestination builds the mailto URL for go-pkgz/notify.
+// notify percent-decodes the recipient, so a literal '%' is escaped to reach the mailbox as typed.
 func (s *Sender) buildMailtoDestination(recipient, subject, from string) string {
-	mailto := "mailto:" + recipient
+	mailto := "mailto:" + strings.ReplaceAll(recipient, "%", "%25")
 
 	params := url.Values{}
 	if subject != "" {
