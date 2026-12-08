@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/didip/tollbooth/v8 v8.2.5
 	github.com/go-pkgz/lgr v0.14.0
-	github.com/go-pkgz/notify v1.5.0
+	github.com/go-pkgz/notify v1.6.1
 	github.com/go-pkgz/rest v1.24.0
 	github.com/go-pkgz/routegroup v1.6.3
 	github.com/google/uuid v1.6.0
@@ -20,7 +20,7 @@ require (
 	github.com/aymerick/douceur v0.2.0 // indirect
 	github.com/deckarep/golang-set/v2 v2.8.0 // indirect
 	github.com/dustin/go-humanize v1.0.1 // indirect
-	github.com/go-pkgz/email v0.8.0 // indirect
+	github.com/go-pkgz/email v0.9.0 // indirect
 	github.com/go-pkgz/expirable-cache/v3 v3.1.1 // indirect
 	github.com/go-pkgz/repeater/v2 v2.2.0 // indirect
 	github.com/go-stack/stack v1.8.1 // indirect
