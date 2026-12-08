@@ -6,7 +6,7 @@ require (
 	github.com/didip/tollbooth/v8 v8.2.5
 	github.com/go-pkgz/lgr v0.14.0
 	github.com/go-pkgz/notify v1.6.1
-	github.com/go-pkgz/rest v1.24.0
+	github.com/go-pkgz/rest v1.26.0
 	github.com/go-pkgz/routegroup v1.6.3
 	github.com/google/uuid v1.6.0
 	github.com/mxschmitt/playwright-go v0.6401.0
