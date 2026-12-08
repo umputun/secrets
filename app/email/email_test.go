@@ -238,7 +238,6 @@ func TestSender_Send_RecipientReachesSMTPAsTyped(t *testing.T) {
 	}
 }
 
-// startFakeSMTP accepts one SMTP session on a local port and reports its RCPT command lines
 func startFakeSMTP(t *testing.T) (port int, rcpts <-chan string) {
 	t.Helper()
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
