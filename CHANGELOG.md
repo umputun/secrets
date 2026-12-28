@@ -2,6 +2,35 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.3.0] - 2026-12-27
+
+### Added
+- Add `--proxy-trust-headers` / `PROXY_TRUST_HEADERS` to take the client IP from proxy headers. It is off by default. **Set it if the service runs behind a reverse proxy or CDN**, otherwise all users share one rate limit. The proxy must overwrite or strip `X-Real-IP`, `CF-Connecting-IP` and `X-Forwarded-For` sent by clients (#134)
+
+### Changed
+- Load message metadata once per web UI request (#140)
+- Show an inline error on the create form when the server is overloaded or fails, instead of clearing the form (#146)
+- Report a storage failure as an internal error, not as "message expired or deleted" (#146)
+- State in the email popup and README that emailing a link gives the decryption key to the server and mail provider (#134)
+- Remove wildcard CORS headers and the duplicate HSTS header from the nginx example (#146)
+- Add authentication to the SMTP example in README (#131)
+- Correct encryption, PIN hashing and key details in README (#125)
+- Update to Go 1.26 (#126)
+- Update dependencies, including x/crypto 0.62.0, sqlite 1.57.0, tollbooth 8.2.5, go-pkgz/rest 1.26.1 and go-pkgz/notify 1.6.2
+
+### Fixed
+- Make one-time reads atomic. Concurrent readers could each get a copy of the same message (#130)
+- Count PIN attempts before checking the PIN, so parallel guesses can't exceed the limit. A read with the correct PIN counts as an attempt too (#146)
+- Apply the rate limit per IP across all routes except static assets and ping: 10 requests per second with bursts up to 30. Each URL had its own limit before, so PIN guesses were not limited (#146)
+- Stop trusting client IP headers by default, a spoofed header bypassed the rate limit (#134)
+- Keep the message when a link is opened without its `#key` part (#146)
+- Return 405 for HEAD requests to the message API. They consumed the message without returning it (#146)
+- Mask message keys and PINs in all request logs, and stop logging message content on API decode errors (#134)
+- Keep the decryption key out of the email popup request, and mask the recipient address in SMTP error logs (#134, #146)
+- Reject email recipients with `?` or `#`, which could change the sender and subject (#146)
+- Sign login sessions with `SIGN_KEY` and validate their id and time. **Existing sessions end on upgrade**, users have to log in again (#134)
+- Limit request reading to 30 seconds, so slow uploads can't block other users (#146)
+
 ## [2.2.6] - 2026-04-01
 
 ### Fixed
