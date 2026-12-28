@@ -327,6 +327,7 @@ Core libraries used:
 ### Release Process
 - Hotfix releases follow semantic versioning (v1.5.0 → v1.5.1 for bug fixes)
 - GitHub releases titled as "Version X.Y.Z" (no "v" prefix in title)
+- GoReleaser resets the release title to `vX.Y.Z`. After the `release` workflow for the tag finishes, run `gh release edit vX.Y.Z --title "Version X.Y.Z"`
 - Release notes should avoid emojis in GitHub communications
 - Docker images available immediately after tagged release CI completion
 
